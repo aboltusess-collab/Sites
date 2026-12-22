@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THElast — Исследуй забытые места</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= ГЛАВНАЯ ================= -->
+  <section id="home" class="screen active" style="background-image:url('images/hero-tree.jpg')">
+    <header class="topbar">
+      <span class="logo">THElast</span>
+    </header>
+
+    <div class="hero">
+      <div class="hero-text">
+        <h1>ИССЛЕДУЙ<br>ЗАБЫТЫЕ МЕСТА</h1>
+        <p>Открой для себя забытые места, их<br>историю и атмосферу</p>
+      </div>
+      <nav class="hero-actions">
+        <a class="pill-btn" href="#catalog" data-nav="catalog">Каталог</a>
+      </nav>
+    </div>
+
+    <footer class="footer-contact">
+      <span>📞 +7 911 580 00 00</span>
+      <span>✉ tun67saur@gmail.com</span>
+    </footer>
+  </section>
+
+  <!-- ================= КАТАЛОГ ================= -->
+  <section id="catalog" class="screen">
+    <header class="topbar">
+      <span class="logo">THElast</span>
+      <nav class="topnav">
+        <a href="#home" data-nav="home">Главная</a>
+        <a href="#catalog" data-nav="catalog" class="active">Каталог</a>
+      </nav>
+    </header>
+
+    <div class="catalog-layout">
+      <article class="featured">
+        <div class="featured-media">
+          <span class="heart" aria-hidden="true">♡</span>
+          <img src="images/factory.jpg" alt="Заброшенный промышленный корпус">
+        </div>
+        <div class="featured-info">
+          <h2>Заброшенный промышленный корпус</h2>
+          <p><b>Местоположение:</b> США</p>
+          <p><b>Категория:</b> Промышленность</p>
+          <p><b>Описание:</b><br>Заброшенное двухэтажное здание с выбитыми окнами, граффити и следами разрушения. Когда-то здесь кипела жизнь, а теперь объект постепенно возвращается природе.</p>
+        </div>
+      </article>
+
+      <div class="catalog-grid">
+        <div class="card"><img src="images/ruins.jpg" alt="Руины древнего храма"></div>
+        <div class="card"><img src="images/fog-field.jpg" alt="Туманное поле"></div>
+        <div class="card"><img src="images/church.jpg" alt="Заброшенная церковь"></div>
+        <div class="card"><img src="images/ruin-sunset.jpg" alt="Руины на закате"></div>
+        <div class="card"><img src="images/brick-house.jpg" alt="Заброшенный кирпичный домик"></div>
+      </div>
+    </div>
+
+    <footer class="footer-contact">
+      <span>📞 +7 911 580 00 00</span>
+      <span>✉ tun67saur@gmail.com</span>
+    </footer>
+  </section>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

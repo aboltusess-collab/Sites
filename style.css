@@ -1,0 +1,189 @@
+:root {
+  --black: #000;
+  --green: #058E00;
+  --gray: #A8A8A8;
+  --white: #fff;
+  --pill: #A5A5A5;
+  --dark: #333840;
+  --line: #ddd;
+  --font-body: 'Inter', sans-serif;
+  --font-display: 'Instrument Serif', serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: #fff;
+  color: #000;
+  min-height: 100vh;
+}
+a { color: inherit; }
+
+/* ===== ЭКРАНЫ ===== */
+.screen { display: none; min-height: 100vh; flex-direction: column; }
+.screen.active { display: flex; }
+
+/* ===== ШАПКА ===== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: #fff;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 26px;
+  text-decoration: none;
+}
+.topnav { display: flex; gap: 28px; }
+.topnav a { text-decoration: none; font-size: 18px; }
+.topnav a.active { color: #e02020; }
+
+/* ===== ФУТЕР ===== */
+.footer-contact {
+  margin-top: auto;
+  display: flex;
+  gap: 32px;
+  padding: 10px 24px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* ===== ГЛАВНАЯ ===== */
+#home {
+  background-size: cover;
+  background-position: center;
+}
+#home .topbar,
+#home .footer-contact {
+  background: transparent;
+  border: none;
+}
+.hero {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 48px 72px;
+  gap: 32px;
+}
+.hero-text h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 1px;
+}
+.hero-text p {
+  margin-top: 16px;
+  font-size: 15px;
+  color: #222;
+  max-width: 300px;
+  text-align: center;
+}
+.hero-actions { display: flex; flex-direction: column; gap: 14px; }
+
+.pill-btn {
+  display: inline-block;
+  width: 210px;
+  padding: 12px 22px;
+  border-radius: 30px;
+  background: #000;
+  color: #2ecc40;
+  font-size: 18px;
+  text-align: center;
+  text-decoration: none;
+  transition: transform .2s, background .2s;
+}
+.pill-btn:hover { transform: translateX(4px); background: #111; }
+
+/* ===== КАТАЛОГ ===== */
+#catalog .topbar,
+#catalog .footer-contact { border: 1px solid var(--line); }
+
+.catalog-layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 16px;
+  padding: 12px;
+  align-items: start;
+}
+.featured {
+  border: 2px solid #000;
+  background: #d9d9d9;
+}
+.featured-media { position: relative; }
+.featured-media img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+}
+.heart {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #fff;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.featured-info {
+  padding: 12px 16px 16px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.featured-info h2 {
+  font-size: 16px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+.featured-info p { margin-bottom: 4px; }
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.card {
+  border: 2px solid #000;
+  overflow: hidden;
+}
+.card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== ФОКУС ===== */
+:focus-visible {
+  outline: 2px solid #058E00;
+  outline-offset: 2px;
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 32px 20px;
+  }
+  .hero-text p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .catalog-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .topnav { gap: 14px; font-size: 15px; }
+  .catalog-grid { grid-template-columns: 1fr; }
+  .pill-btn { width: 100%; }
+}
