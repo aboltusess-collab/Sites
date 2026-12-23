@@ -522,4 +522,50 @@ a { color: inherit; }
     width: 100%;
   }
 }
+  @media (max-width: 768px) {
+
+  /* Шапка карты — поверх Leaflet, без наезда кнопок на логотип */
+  #map .topbar,
+  .screen#map .topbar {
+    position: relative;
+    z-index: 2000;
+    background: #fff;
+  }
+
+  /* Кнопки zoom Leaflet — сдвинуть вниз, чтобы не лезли на логотип */
+  .leaflet-top.leaflet-left {
+    top: 70px;
+  }
+
+  /* Карточка объекта — компактнее, чтобы не перекрывала карту */
+  .map-card {
+    width: 190px;
+    top: 12px;
+    right: 12px;
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .map-card-row {
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 6px 0 10px;
+  }
+
+  .select-like,
+  .gmaps {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+
+  .fav-btn {
+    font-size: 11px;
+    padding: 6px;
+  }
+
+  /* Сама карта — чуть выше */
+  .map-area {
+    min-height: 75vh;
+  }
+}
 }
