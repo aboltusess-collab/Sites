@@ -111,36 +111,64 @@ mainHeart?.addEventListener('click', () => {
   showToast(wasFav ? 'Удалено из избранного' : 'Добавлено в избранное');
 });
 
-/* ===== Карта Leaflet (CARTO, без блокировок OSM) ===== */
+/* ===== Карта Leaflet ===== */
 const mapEl = document.getElementById('map');
 let map;
+let marker;
 
 if (mapEl && window.L) {
   map = L.map('map', {
     center: [56.5, 60.6],
     zoom: 6,
-    zoomControl: true
+    zoomControl: false
   });
 
-  L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5uha_1_9af24e377e22742b5e427e2d', {
-  maxZoom: 20,
-  attribution: '© OpenStreetMap contributors © CARTO'
-}).addTo(map);
+  L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=ТВОЙ_КЛЮЧ', {
+    maxZoom: 20,
+    attribution: '© OpenStreetMap contributors © CARTO'
+  }).addTo(map);
 
-  const churchMarker = L.marker([56.8389, 60.6057]).addTo(map);
-  churchMarker.bindPopup('<b>Заброшенная церковь</b><br>Россия');
+  marker = L.marker([56.8389, 60.6057]).addTo(map);
+  marker.bindPopup('<b>Заброшенная церковь</b><br>Россия');
 }
 
-/* ===== Кнопка на карте ===== */
-const mapFavBtn = document.getElementById('mapFavBtn');
-mapFavBtn?.addEventListener('click', () => {
-  const church = places.find(p => p.id === 'church');
-  if (!church) return;
-  const wasFav = favs.includes(church.id);
-  toggleFav(church.id);
-  mapFavBtn.classList.toggle('saved', !wasFav);
-  renderFavs();
-  showToast(wasFav ? 'Удалено из избранного' : 'Церковь добавлена в избранное');
+/* ===== Данные мест для карты ===== */
+const mapPlaces = {
+  church: { name: 'Церковь', coords: [56.8389, 60.6057] },
+  factory: { name: 'Завод', coords: [55.7558, 37.6173] },
+  ruins: { name: 'Руины', coords: [13.4125, 103.8667] },
+  manor: { name: 'Усадьба', coords: [59.9343, 30.3351] },
+  'brick-house': { name: 'Кирпичный домик', coords: [51.5074, -0.1278] }
+};
+
+/* ===== Открытие/закрытие карточки ===== */
+const mapCard = document.getElementById('mapCard');
+document.getElementById('mapMenuBtn')?.addEventListener('click', () => {
+  mapCard.classList.toggle('open');
+});
+document.getElementById('mapCloseBtn')?.addEventListener('click', () => {
+  mapCard.classList.remove('open');
+});
+
+/* ===== Выбор места из списка ===== */
+document.querySelectorAll('.map-list-item').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.place;
+    const place = mapPlaces[key];
+    if (!place || !map) return;
+
+    document.querySelectorAll('.map-list-item').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const nameEl = document.getElementById('mapPlaceName');
+    if (nameEl) nameEl.textContent = place.name;
+
+    map.setView(place.coords, 10);
+    if (marker) {
+      marker.setLatLng(place.coords);
+      marker.bindPopup(`<b>${place.name}</b>`).openPopup();
+    }
+  });
 });
 
 /* ===== Избранное в профиле ===== */
