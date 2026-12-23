@@ -612,4 +612,33 @@ a { color: inherit; }
     top: 70px !important;
   }
 }
+.topnav a {
+  text-decoration: none;
+  font-size: 18px;
+  color: #000;
+  white-space: nowrap;
+}
+.topnav a.active {
+  color: #e02020;
+}
+.map-menu-btn {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 3000;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+@media (min-width: 769px) {
+  .leaflet-top.leaflet-left {
+    top: 70px !important;
+  }
+}
 }
