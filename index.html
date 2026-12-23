@@ -7,20 +7,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 
-  <!-- ================= ГЛАВНАЯ ================= -->
+  <!-- ГЛАВНАЯ -->
   <section id="home" class="screen active" style="background-image:url('images/hero-tree.jpg')">
     <header class="topbar">
       <span class="logo">THElast</span>
-      <nav class="topnav">
-        <a href="#home" data-nav="home" class="active">Главная</a>
-        <a href="#catalog" data-nav="catalog">Каталог</a>
-        <a href="#map" data-nav="map">Карта</a>
-        <a href="#profile" data-nav="profile">Профиль</a>
-      </nav>
     </header>
 
     <div class="hero">
@@ -41,7 +37,7 @@
     </footer>
   </section>
 
-  <!-- ================= КАТАЛОГ ================= -->
+  <!-- КАТАЛОГ -->
   <section id="catalog" class="screen">
     <header class="topbar">
       <span class="logo">THElast</span>
@@ -56,23 +52,18 @@
     <div class="catalog-layout">
       <article class="featured">
         <div class="featured-media">
-          <img src="images/factory.jpg" alt="Заброшенный промышленный корпус">
+          <button class="heart" id="mainHeart" aria-label="В избранное">♡</button>
+          <img id="mainImage" src="images/factory.jpg" alt="Заброшенный промышленный корпус">
         </div>
         <div class="featured-info">
-          <h2>Заброшенный промышленный корпус</h2>
-          <p><b>Местоположение:</b> США</p>
-          <p><b>Категория:</b> Промышленность</p>
-          <p><b>Описание:</b><br>Заброшенное двухэтажное здание с выбитыми окнами, граффити и следами разрушения. Когда-то здесь кипела жизнь, а теперь объект постепенно возвращается природе.</p>
+          <h2 id="mainTitle">Заброшенный промышленный корпус</h2>
+          <p><b>Местоположение:</b> <span id="mainLocation">США</span></p>
+          <p><b>Категория:</b> <span id="mainCategory">Промышленность</span></p>
+          <p><b>Описание:</b><br><span id="mainDesc">Заброшенное двухэтажное здание с выбитыми окнами, граффити и следами разрушения.</span></p>
         </div>
       </article>
 
-      <div class="catalog-grid">
-        <div class="card"><img src="images/ruins.jpg" alt="Руины древнего храма"></div>
-        <div class="card"><img src="images/fog-field.jpg" alt="Туманное поле"></div>
-        <div class="card"><img src="images/church.jpg" alt="Заброшенная церковь"></div>
-        <div class="card"><img src="images/ruin-sunset.jpg" alt="Руины на закате"></div>
-        <div class="card"><img src="images/brick-house.jpg" alt="Заброшенный кирпичный домик"></div>
-      </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
     </div>
 
     <footer class="footer-contact">
@@ -81,7 +72,7 @@
     </footer>
   </section>
 
-  <!-- ================= КАРТА ================= -->
+  <!-- КАРТА -->
   <section id="map" class="screen">
     <header class="topbar">
       <span class="logo">THElast</span>
@@ -94,14 +85,7 @@
     </header>
 
     <div class="map-area">
-      <img class="map-svg" src="images/map-satellite.jpg" alt="Спутниковая карта заброшенных мест">
-
-      <div class="map-controls">
-        <button>+</button>
-        <button>−</button>
-        <button>⌖</button>
-        <button>♥</button>
-      </div>
+      <div id="map"></div>
 
       <div class="map-card">
         <div class="map-card-row">
@@ -109,10 +93,10 @@
           <span class="green-check">✓</span>
           <span class="gmaps">Google Maps</span>
         </div>
-        <button class="fav-btn"><span>добавить в избранное</span> ♥</button>
+        <button class="fav-btn" id="mapFavBtn"><span>добавить в избранное</span> ♥</button>
       </div>
 
-      <span class="osm-credit">© OpenStreetMap contributors</span>
+      <span class="osm-credit">© OpenStreetMap contributors © CARTO</span>
     </div>
 
     <footer class="footer-contact">
@@ -121,7 +105,7 @@
     </footer>
   </section>
 
-  <!-- ================= ПРОФИЛЬ ================= -->
+  <!-- ПРОФИЛЬ -->
   <section id="profile" class="screen">
     <div class="profile-shell">
       <aside class="profile-side">
@@ -135,9 +119,10 @@
           <div class="user-mini">
             <span class="avatar-mini"></span>
             <span class="user-mini-text">
-              <b>Пользователь</b>
-              <small>polzavoteli1@gmail.com</small>
+              <b id="miniName">Пользователь</b>
+              <small id="miniEmail">polzavoteli1@gmail.com</small>
             </span>
+            <button class="logout-mini" id="openLogout">Выйти</button>
           </div>
         </div>
       </aside>
@@ -147,24 +132,100 @@
         <div class="profile-head">
           <img class="avatar-big" src="images/avatar.jpg" alt="Аватар">
           <div class="profile-head-text">
-            <h2>Пользователь</h2>
-            <small>polzavoteli1@gmail.com</small>
+            <h2 id="profileName">Пользователь</h2>
+            <small id="profileEmail">polzavoteli1@gmail.com</small>
           </div>
         </div>
 
         <div class="profile-tabs">
-          <button class="ptab active">Избранное</button>
-          <button class="ptab">Мои данные</button>
-          <button class="ptab">Безопасность</button>
+          <button class="ptab active" data-ptab="fav">Избранное <span class="fav-count" id="favCount">0</span></button>
+          <button class="ptab" data-ptab="data">Мои данные</button>
+          <button class="ptab" data-ptab="security">Безопасность</button>
         </div>
 
-        <div class="profile-block">
-          <p class="fav-empty">Пока ничего не добавлено в избранное.</p>
+        <div class="ptab-content active" data-pcontent="fav">
+          <div class="fav-grid" id="favGrid"></div>
+          <p class="fav-empty" id="favEmpty">Пока ничего не добавлено в избранное.</p>
+        </div>
+
+        <div class="ptab-content" data-pcontent="data">
+          <div class="simple-form">
+            <label>Имя пользователя <input type="text" id="inputName" value="Пользователь"></label>
+            <label>Email <input type="email" id="inputEmail" value="polzavoteli1@gmail.com"></label>
+            <button class="dark-btn" id="saveData">Сохранить</button>
+          </div>
+        </div>
+
+        <div class="ptab-content" data-pcontent="security">
+          <div class="simple-form">
+            <label>Текущий пароль <input type="password"></label>
+            <label>Новый пароль <input type="password"></label>
+            <label>Повторите пароль <input type="password"></label>
+            <button class="dark-btn">Сменить пароль</button>
+          </div>
         </div>
       </main>
     </div>
+
+    <div class="modal-overlay" id="logoutModal">
+      <div class="modal">
+        <h3>Вы уверены что хотите<br>выйти из аккаунта?</h3>
+        <p>несохраненные изменения будут потеряны</p>
+        <div class="modal-actions">
+          <button class="modal-btn cancel" id="cancelLogout">Отмена</button>
+          <button class="modal-btn confirm" id="confirmLogout">Выйти</button>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <script src="script.js"></script>
+  <!-- АВТОРИЗАЦИЯ -->
+  <section id="auth" class="screen">
+    <div class="auth-welcome" id="authWelcome" style="background-image:url('images/auth-bg.jpg')">
+      <h1>Добро пожаловать на TheLast<br>Исследуйте заброшенные места</h1>
+      <div class="auth-box">
+        <h2>ВЫБЕРИТЕ ДЕЙСТВИЕ</h2>
+        <div class="auth-choice">
+          <button type="button" data-auth="login">Войти</button>
+          <button type="button" data-auth="register">Регистрация</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-form-wrap hidden" id="loginForm" style="background-image:url('images/login-bg.jpg')">
+      <div class="auth-card login-card">
+        <div class="auth-left">
+          <label>ВОЙТИ С ПОМОЩЬЮ ИМЕНИ ПОЛЬЗОВАТЕЛЯ
+            <input type="text" id="loginName" placeholder="Введите имя">
+          </label>
+          <label>ПАРОЛЬ
+            <input type="password" id="loginPass">
+          </label>
+          <button type="button" class="auth-submit" id="loginSubmit">ВОЙТИ</button>
+        </div>
+        <div class="auth-right">
+          <span>ИЛИ ВОЙТИ С QR</span>
+          <div class="qr-box">QR</div>
+          <small>Используйте мобильное приложение, чтобы войти с помощью QR</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-form-wrap hidden" id="registerForm" style="background-image:url('images/register-bg.jpg')">
+      <div class="auth-card register-card">
+        <div class="reg-grid">
+          <label>Придумайте имя пользователя <input type="text" id="regName" placeholder="Введите имя"></label>
+          <label>Придумайте пароль <input type="password" id="regPass"></label>
+          <label>Введите почту <input type="email" id="regEmail" placeholder="example@gmail.com"></label>
+          <label>Подтвердите пароль <input type="password" id="regPass2"></label>
+        </div>
+        <button type="button" class="auth-submit" id="regSubmit">Зарегистрироваться</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/script.js"></script>
 </body>
 </html>
