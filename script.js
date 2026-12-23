@@ -256,3 +256,56 @@ mapFavBtn?.addEventListener('click', () => {
   updateFavCount?.();
   showToast(wasFav ? 'Удалено из избранного' : 'Церковь добавлена в избранное');
 });
+const egg = document.getElementById('easterEgg');
+const gameModal = document.getElementById('gameModal');
+const gameClose = document.getElementById('gameClose');
+const canvas = document.getElementById('gameCanvas');
+let gameStarted = false;
+egg?.addEventListener('click', () => {
+  gameModal?.classList.add('open');
+  if (!gameStarted) {
+    gameStarted = true;
+    startGame();
+  }
+});
+gameClose?.addEventListener('click', () => {
+  gameModal?.classList.remove('open');
+});
+function startGame() {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const size = 16;
+  let snake = [{ x: 160, y: 160 }];
+  let dir = { x: size, y: 0 };
+  let food = { x: 80, y: 80 };
+  function loop() {
+    ctx.fillStyle = '#0b0d10';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+    snake.unshift(head);
+    if (head.x === food.x && head.y === food.y) {
+      food = {
+        x: Math.floor(Math.random() * (canvas.width / size)) * size,
+        y: Math.floor(Math.random() * (canvas.height / size)) * size
+      };
+    } else {
+      snake.pop();
+    }
+    ctx.fillStyle = '#2ecc40';
+    snake.forEach(p => ctx.fillRect(p.x, p.y, size - 2, size - 2));
+    ctx.fillStyle = '#e02020';
+    ctx.fillRect(food.x, food.y, size - 2, size - 2);
+    if (head.x < 0 || head.x >= canvas.width || head.y < 0 || head.y >= canvas.height) {
+      snake = [{ x: 160, y: 160 }];
+      dir = { x: size, y: 0 };
+    }
+    setTimeout(() => requestAnimationFrame(loop), 120);
+  }
+  loop();
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowUp' && dir.y === 0) dir = { x: 0, y: -size };
+    if (e.key === 'ArrowDown' && dir.y === 0) dir = { x: 0, y: size };
+    if (e.key === 'ArrowLeft' && dir.x === 0) dir = { x: -size, y: 0 };
+    if (e.key === 'ArrowRight' && dir.x === 0) dir = { x: size, y: 0 };
+  });
+}
