@@ -568,4 +568,14 @@ a { color: inherit; }
     min-height: 75vh;
   }
 }
+  @media (max-width: 768px) {
+  .leaflet-top.leaflet-left {
+    top: 70px !important;
+    left: 10px !important;
+  }
+
+  .leaflet-control-zoom {
+    margin-top: 0 !important;
+  }
+}
 }
