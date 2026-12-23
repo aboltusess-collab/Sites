@@ -133,7 +133,6 @@ a { color: inherit; }
   display: block;
 }
 
-/* Анимированная метка */
 .pulse-marker {
   position: absolute;
   top: 8px;
@@ -143,7 +142,6 @@ a { color: inherit; }
   pointer-events: none;
 }
 
-/* Вкладки */
 .featured-info {
   padding: 12px 16px 16px;
   font-size: 14px;
@@ -473,7 +471,6 @@ a { color: inherit; }
   .catalog-grid { grid-template-columns: 1fr; }
   .pill-btn { width: 100%; }
 
-  /* Мобильное меню */
   .menu-btn { display: block; }
   .topnav {
     display: none;
@@ -494,4 +491,8 @@ a { color: inherit; }
     font-size: 16px;
   }
   #home .topnav { background: rgba(255,255,255,.95); }
+
+  /* На главной нет кнопки-гамбургера — меню просто скрыто на узком экране */
+  #home .topnav { display: none; }
+  #home .topnav.open { display: flex; }
 }
