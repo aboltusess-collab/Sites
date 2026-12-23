@@ -27,8 +27,12 @@ a { color: inherit; }
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
   padding: 14px 24px;
   background: #fff;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1000;
 }
 .logo { font-family: var(--font-display); font-size: 26px; text-decoration: none; }
 .topnav { display: flex; gap: 28px; }
