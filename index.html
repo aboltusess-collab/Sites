@@ -15,6 +15,11 @@
   <section id="home" class="screen active" style="background-image:url('images/hero-tree.jpg')">
     <header class="topbar">
       <span class="logo">THElast</span>
+      <button class="menu-btn" id="menuBtn" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      <nav class="topnav" id="topnav">
+        <a href="#home" data-nav="home" class="active">Главная</a>
+        <a href="#catalog" data-nav="catalog">Каталог</a>
+      </nav>
     </header>
 
     <div class="hero">
@@ -37,7 +42,8 @@
   <section id="catalog" class="screen">
     <header class="topbar">
       <span class="logo">THElast</span>
-      <nav class="topnav">
+      <button class="menu-btn" id="menuBtn2" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      <nav class="topnav" id="topnav2">
         <a href="#home" data-nav="home">Главная</a>
         <a href="#catalog" data-nav="catalog" class="active">Каталог</a>
       </nav>
@@ -46,14 +52,45 @@
     <div class="catalog-layout">
       <article class="featured">
         <div class="featured-media">
-          <span class="heart" aria-hidden="true">♡</span>
+          <!-- Анимированная SVG-метка (пульс) -->
+          <span class="pulse-marker" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="40" height="40">
+              <circle cx="20" cy="20" r="5" fill="#058E00"/>
+              <circle cx="20" cy="20" r="5" fill="none" stroke="#058E00" stroke-width="2">
+                <animate attributeName="r" from="5" to="18" dur="1.6s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" from="1" to="0" dur="1.6s" repeatCount="indefinite"/>
+              </circle>
+            </svg>
+          </span>
+
           <img src="images/factory.jpg" alt="Заброшенный промышленный корпус">
         </div>
+
         <div class="featured-info">
           <h2>Заброшенный промышленный корпус</h2>
-          <p><b>Местоположение:</b> США</p>
-          <p><b>Категория:</b> Промышленность</p>
-          <p><b>Описание:</b><br>Заброшенное двухэтажное здание с выбитыми окнами, граффити и следами разрушения. Когда-то здесь кипела жизнь, а теперь объект постепенно возвращается природе.</p>
+
+          <!-- JS-элемент 2: вкладки -->
+          <div class="tabs" id="infoTabs">
+            <button class="tab active" data-tab="desc">Описание</button>
+            <button class="tab" data-tab="specs">Характеристики</button>
+            <button class="tab" data-tab="reviews">Отзывы</button>
+          </div>
+
+          <div class="tab-panel active" data-panel="desc">
+            <p>Заброшенное двухэтажное здание с выбитыми окнами, граффити и следами разрушения. Когда-то здесь кипела жизнь, а теперь объект постепенно возвращается природе.</p>
+          </div>
+
+          <div class="tab-panel" data-panel="specs">
+            <p><b>Местоположение:</b> США</p>
+            <p><b>Категория:</b> Промышленность</p>
+            <p><b>Год постройки:</b> ~1920</p>
+            <p><b>Состояние:</b> руины, доступ ограничен</p>
+          </div>
+
+          <div class="tab-panel" data-panel="reviews">
+            <p>«Очень атмосферное место, особенно на закате. Внутри много граффити и старых механизмов.» — Алексей</p>
+            <p>«Сюда стоит идти с фонариком и осторожно. Виды с крыши того стоят.» — Мария</p>
+          </div>
         </div>
       </article>
 
@@ -72,6 +109,6 @@
     </footer>
   </section>
 
- <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
