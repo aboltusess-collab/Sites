@@ -607,4 +607,9 @@ a { color: inherit; }
     left: 12px;
   }
 }
+@media (min-width: 769px) {
+  .leaflet-top.leaflet-left {
+    top: 70px !important;
+  }
+}
 }
