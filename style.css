@@ -641,4 +641,5 @@ a { color: inherit; }
   display: none !important;
 }
 }
+.leaflet-control-zoom { display: none !important; }
 }
