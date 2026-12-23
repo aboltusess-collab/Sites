@@ -131,9 +131,18 @@ a { color: inherit; }
   z-index: 1;
 }
 .map-card {
-  position: absolute; top: 16px; right: 16px; width: 260px;
-  background: #d9d9d9; border-radius: 14px; padding: 14px;
+  display: none;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 260px;
+  background: #d9d9d9;
+  border-radius: 14px;
+  padding: 14px;з
   z-index: 1000;
+}
+.map-card.open {
+  display: block;
 }
 .map-card-row { display: flex; align-items: center; gap: 6px; margin: 8px 0 14px; }
 .select-like { background: #fff; border-radius: 12px; padding: 4px 10px; font-size: 12px; }
@@ -163,7 +172,6 @@ a { color: inherit; }
   font-size: 20px;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(0,0,0,.25);
-  pointer-events: auto;
 }
 .profile-shell { display: grid; grid-template-columns: 220px 1fr; flex: 1; }
 .profile-side { border-right: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; }
@@ -581,15 +589,10 @@ a { color: inherit; }
   font-size: 13px;
   text-align: left;
   cursor: pointer;
-  transition: background .2s;
 }
-.map-list-item:hover {
-  background: #f0f0f0;
-}
-.map-list-item.active {
-  background: #000;
-  color: #fff;
-}
+.map-list-item:hover { background: #f0f0f0; }
+.map-list-item.active { background: #000; color: #fff; }
+}p
 @media (max-width: 768px) {
   .map-card {
     top: auto;
