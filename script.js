@@ -1,4 +1,4 @@
-/* ===== JS-ЭЛЕМЕНТ 1: мобильное меню ===== */
+/* ===== JS-ЭЛЕМЕНТ 1: мобильное меню (только для каталога и карты) ===== */
 function setupMenu(btnId, navId) {
   const btn = document.getElementById(btnId);
   const nav = document.getElementById(navId);
@@ -10,7 +10,6 @@ function setupMenu(btnId, navId) {
     btn.textContent = open ? '✕' : '☰';
   });
 }
-setupMenu('menuBtn', 'topnav');
 setupMenu('menuBtn2', 'topnav2');
 setupMenu('menuBtn3', 'topnav3');
 
