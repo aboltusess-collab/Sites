@@ -244,3 +244,19 @@ setMain(currentPlace);
 renderFavs();
 updateHeart();
 updateFavCount();
+/* ===== Кнопка «добавить в избранное» на карте ===== */
+const mapFavBtn = document.getElementById('mapFavBtn');
+
+mapFavBtn?.addEventListener('click', () => {
+  const church = places.find(p => p.id === 'church');
+  if (!church) return;
+
+  const wasFav = favs.includes(church.id);
+  toggleFav(church.id);
+  mapFavBtn.classList.toggle('saved', !wasFav);
+  renderFavs();
+  updateHeart?.();
+  updateFavCount?.();
+
+  showToast(wasFav ? 'Удалено из избранного' : 'Церковь добавлена в избранное');
+});
