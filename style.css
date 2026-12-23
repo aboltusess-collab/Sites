@@ -644,3 +644,5 @@ a { color: inherit; }
 }
 .leaflet-control-zoom { display: none !important; }
 }
+.map-menu-btn { z-index: 9999; pointer-events: auto; }
+.leaflet-pane, .leaflet-control-container { z-index: 1 !important; }
