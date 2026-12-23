@@ -12,8 +12,9 @@ function setupMenu(btnId, navId) {
 }
 setupMenu('menuBtn', 'topnav');
 setupMenu('menuBtn2', 'topnav2');
+setupMenu('menuBtn3', 'topnav3');
 
-/* ===== Переключение экранов (Главная ↔ Каталог) ===== */
+/* ===== Переключение экранов ===== */
 document.querySelectorAll('[data-nav]').forEach(el => {
   el.addEventListener('click', e => {
     e.preventDefault();
@@ -23,7 +24,6 @@ document.querySelectorAll('[data-nav]').forEach(el => {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     target.classList.add('active');
 
-    // закрываем мобильное меню после перехода
     document.querySelectorAll('.topnav').forEach(n => n.classList.remove('open'));
     document.querySelectorAll('.menu-btn').forEach(b => {
       b.textContent = '☰';
@@ -34,7 +34,7 @@ document.querySelectorAll('[data-nav]').forEach(el => {
   });
 });
 
-/* ===== JS-ЭЛЕМЕНТ 2: вкладки в карточке каталога ===== */
+/* ===== JS-ЭЛЕМЕНТ 2: вкладки в каталоге ===== */
 const tabs = document.querySelectorAll('#infoTabs .tab');
 const panels = document.querySelectorAll('.tab-panel');
 
@@ -44,7 +44,20 @@ tabs.forEach(tab => {
     tab.classList.add('active');
 
     panels.forEach(p => p.classList.remove('active'));
-    const panel = document.querySelector(`.tab-panel[data-panel="${tab.dataset.tab}"]`);
-    panel?.classList.add('active');
+    document.querySelector(`.tab-panel[data-panel="${tab.dataset.tab}"]`)?.classList.add('active');
+  });
+});
+
+/* ===== Вкладки профиля ===== */
+const ptabs = document.querySelectorAll('.ptab');
+const pcontents = document.querySelectorAll('.ptab-content');
+
+ptabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    ptabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+
+    pcontents.forEach(c => c.classList.remove('active'));
+    document.querySelector(`.ptab-content[data-pcontent="${tab.dataset.ptab}"]`)?.classList.add('active');
   });
 });
