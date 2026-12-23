@@ -122,10 +122,10 @@ if (mapEl && window.L) {
     zoomControl: true
   });
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    maxZoom: 19,
-    attribution: '© OpenStreetMap contributors © CARTO'
-  }).addTo(map);
+  L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5uha_1_9af24e377e22742b5e427e2d', {
+  maxZoom: 20,
+  attribution: '© OpenStreetMap contributors © CARTO'
+}).addTo(map);
 
   const churchMarker = L.marker([56.8389, 60.6057]).addTo(map);
   churchMarker.bindPopup('<b>Заброшенная церковь</b><br>Россия');
