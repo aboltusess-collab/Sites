@@ -637,8 +637,8 @@ a { color: inherit; }
   box-shadow: 0 2px 8px rgba(0,0,0,.25);
 }
 @media (min-width: 769px) {
-  .leaflet-top.leaflet-left {
-    top: 70px !important;
-  }
+.leaflet-control-zoom {
+  display: none !important;
+}
 }
 }
