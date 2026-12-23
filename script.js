@@ -96,11 +96,11 @@ const mapEl = document.getElementById('map');
 let map;
 let marker;
 if (mapEl && window.L) {
-  map = L.map('map', {
-    center: [56.5, 60.6],
-    zoom: 6,
-    zoomControl: false
-  });
+ map = L.map('map', {
+  center: [56.5, 60.6],
+  zoom: 6,
+  zoomControl: true
+});
   L.tileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5uha_1_9af24e377e22742b5e427e2d', {
     maxZoom: 20,
     attribution: '© OpenStreetMap contributors © CARTO'
