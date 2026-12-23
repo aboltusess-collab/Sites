@@ -35,10 +35,17 @@ a { color: inherit; }
   z-index: 1000;
 }
 .logo { font-family: var(--font-display); font-size: 26px; text-decoration: none; }
-.topnav { display: flex; gap: 28px; }
-.topnav a { text-decoration: none; font-size: 18px; }
+.topnav {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.topnav a {
+  text-decoration: none;
+  font-size: 18px;
+  white-space: nowrap;
+}
 .topnav a.active { color: #e02020; }
-
 .footer-contact {
   margin-top: auto;
   display: flex;
