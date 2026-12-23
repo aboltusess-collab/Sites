@@ -72,32 +72,33 @@
     </footer>
   </section>
 
-  <!-- КАРТА -->
-  <section id="map" class="screen">
-    <header class="topbar">
-      <span class="logo">THElast</span>
-      <nav class="topnav">
-        <a href="#home" data-nav="home">Главная</a>
-        <a href="#catalog" data-nav="catalog">Каталог</a>
-        <a href="#map" data-nav="map" class="active">Карта</a>
-        <a href="#profile" data-nav="profile">Профиль</a>
-      </nav>
-    </header>
+  <div class="map-area">
+  <div id="map"></div>
 
-    <div class="map-area">
-      <div id="map"></div>
+  <button class="map-menu-btn" id="mapMenuBtn" aria-label="Список мест">☰</button>
 
-      <div class="map-card">
-        <div class="map-card-row">
-          <span class="select-like">Церковь</span>
-          <span class="green-check">✓</span>
-          <span class="gmaps">Google Maps</span>
-        </div>
-        <button class="fav-btn" id="mapFavBtn"><span>добавить в избранное</span> ♥</button>
-      </div>
+  <div class="map-card" id="mapCard">
+    <button class="map-close-btn" id="mapCloseBtn" aria-label="Закрыть">×</button>
 
-      <span class="osm-credit">© OpenStreetMap contributors © CARTO</span>
+    <div class="map-card-row">
+      <span class="select-like" id="mapPlaceName">Церковь</span>
+      <span class="green-check">✓</span>
+      <span class="gmaps">Google Maps</span>
     </div>
+
+    <div class="map-list" id="mapList">
+      <button class="map-list-item" data-place="church">Церковь</button>
+      <button class="map-list-item" data-place="factory">Завод</button>
+      <button class="map-list-item" data-place="ruins">Руины</button>
+      <button class="map-list-item" data-place="manor">Усадьба</button>
+      <button class="map-list-item" data-place="brick-house">Кирпичный домик</button>
+    </div>
+
+    <button class="fav-btn" id="mapFavBtn"><span>добавить в избранное</span> ♥</button>
+  </div>
+
+  <span class="osm-credit">© OpenStreetMap contributors © CARTO</span>
+</div>
 
     <footer class="footer-contact">
       <span>📞 +7 911 580 00 00</span>
