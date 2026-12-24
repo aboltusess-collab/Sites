@@ -9,6 +9,7 @@
   --font-body: 'Inter', sans-serif;
   --font-display: 'Instrument Serif', serif;
 }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
@@ -18,8 +19,12 @@ body {
   min-height: 100vh;
 }
 a { color: inherit; }
+
+/* ===== ЭКРАНЫ ===== */
 .screen { display: none; min-height: 100vh; flex-direction: column; }
 .screen.active { display: flex; }
+
+/* ===== ШАПКА ===== */
 .topbar {
   display: flex;
   justify-content: space-between;
@@ -35,6 +40,8 @@ a { color: inherit; }
 .topnav { display: flex; gap: 28px; flex-wrap: wrap; }
 .topnav a { text-decoration: none; font-size: 18px; color: #000; white-space: nowrap; }
 .topnav a.active { color: #e02020; }
+
+/* ===== ФУТЕР ===== */
 .footer-contact {
   margin-top: auto;
   display: flex;
@@ -43,10 +50,13 @@ a { color: inherit; }
   font-size: 14px;
   color: #333;
 }
+
+/* ===== ГЛАВНАЯ ===== */
 #home { background-size: cover; background-position: center; }
 #home .topbar, #home .footer-contact { background: transparent; border: none; }
 #home .topbar { justify-content: flex-start; }
 #home .footer-contact { color: #fff; }
+
 .hero {
   flex: 1;
   display: flex;
@@ -76,7 +86,10 @@ a { color: inherit; }
   transition: transform .2s, background .2s;
 }
 .pill-btn:hover { transform: translateX(4px); background: #111; }
+
+/* ===== КАТАЛОГ ===== */
 #catalog .topbar, #catalog .footer-contact { border: 1px solid var(--line); }
+
 .catalog-layout {
   flex: 1;
   display: grid;
@@ -88,6 +101,7 @@ a { color: inherit; }
 .featured { border: 2px solid #000; background: #d9d9d9; }
 .featured-media { position: relative; }
 .featured-media img { width: 100%; height: 300px; object-fit: cover; display: block; }
+
 .heart {
   position: absolute;
   top: 8px; right: 8px;
@@ -102,18 +116,23 @@ a { color: inherit; }
   z-index: 2;
 }
 .heart.fav { color: #e02020; }
+
 .featured-info { padding: 12px 16px 16px; font-size: 14px; line-height: 1.45; }
 .featured-info h2 { font-size: 16px; text-align: center; margin-bottom: 8px; }
 .featured-info p { margin-bottom: 4px; }
+
 .catalog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .card { border: 2px solid #000; overflow: hidden; cursor: pointer; }
 .card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+
+/* ===== КАРТА ===== */
 .map-area {
   position: relative;
   flex: 1;
   min-height: 560px;
   overflow: hidden;
 }
+
 #map {
   position: absolute;
   inset: 0;
@@ -121,6 +140,7 @@ a { color: inherit; }
   height: 100%;
   z-index: 1;
 }
+
 .map-menu-btn {
   position: absolute;
   top: 16px;
@@ -136,6 +156,7 @@ a { color: inherit; }
   pointer-events: auto;
   box-shadow: 0 2px 8px rgba(0,0,0,.25);
 }
+
 .map-card {
   display: none;
   position: absolute;
@@ -148,6 +169,7 @@ a { color: inherit; }
   z-index: 1000;
 }
 .map-card.open { display: block; }
+
 .map-close-btn {
   position: absolute;
   top: 6px;
@@ -158,6 +180,7 @@ a { color: inherit; }
   cursor: pointer;
   line-height: 1;
 }
+
 .map-card-row { display: flex; align-items: center; gap: 6px; margin: 8px 0 14px; flex-wrap: wrap; }
 .select-like { background: #fff; border-radius: 12px; padding: 4px 10px; font-size: 12px; }
 .green-check {
@@ -167,6 +190,7 @@ a { color: inherit; }
 .gmaps { background: #fff; border-radius: 12px; padding: 4px 10px; font-size: 12px; }
 .fav-btn { width: 100%; border: none; background: #fff; border-radius: 14px; padding: 8px; cursor: pointer; font-size: 12px; }
 .fav-btn.saved { background: #f0f0f0; }
+
 .map-list { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
 .map-list-item {
   border: none;
@@ -179,9 +203,12 @@ a { color: inherit; }
 }
 .map-list-item:hover { background: #f0f0f0; }
 .map-list-item.active { background: #000; color: #fff; }
+
 .osm-credit { display: none; }
 .leaflet-control-zoom { display: none !important; }
 .leaflet-pane, .leaflet-control-container { z-index: 1 !important; }
+
+/* ===== ПРОФИЛЬ ===== */
 .profile-shell { display: grid; grid-template-columns: 220px 1fr; flex: 1; }
 .profile-side { border-right: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; }
 .side-links { display: flex; flex-direction: column; gap: 16px; margin-top: 70px; }
@@ -196,6 +223,7 @@ a { color: inherit; }
   display: inline-block; background-image: url('../images/avatar.jpg'); background-size: cover;
 }
 .user-mini-text { display: flex; flex-direction: column; font-size: 10px; }
+
 .logout-mini {
   margin-left: auto;
   border: 1px solid #000;
@@ -207,6 +235,7 @@ a { color: inherit; }
   transition: background .2s, color .2s;
 }
 .logout-mini:hover { background: #000; color: #fff; }
+
 .profile-main { padding-bottom: 30px; }
 .profile-cover { height: 170px; background-size: cover; background-position: center; }
 .profile-head {
@@ -227,6 +256,7 @@ a { color: inherit; }
   width: 92px; height: 92px; border-radius: 50%;
   object-fit: cover; border: 3px solid #fff;
 }
+
 .profile-tabs { display: flex; gap: 18px; padding: 18px 24px; flex-wrap: wrap; }
 .ptab {
   border: none; background: #d9d9d9; border-radius: 20px;
@@ -245,8 +275,10 @@ a { color: inherit; }
   line-height: 18px;
   text-align: center;
 }
+
 .ptab-content { display: none; padding: 0 24px; }
 .ptab-content.active { display: block; }
+
 .fav-grid { display: flex; gap: 18px; flex-wrap: wrap; }
 .fav-card { position: relative; border: 2px solid #000; width: 210px; }
 .fav-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
@@ -256,6 +288,7 @@ a { color: inherit; }
   border: none; background: none; cursor: pointer;
 }
 .fav-empty { color: #666; font-size: 14px; padding: 8px 0; }
+
 .simple-form { display: flex; flex-direction: column; gap: 12px; max-width: 380px; }
 .simple-form input {
   width: 100%; padding: 10px 14px; border: none;
@@ -266,6 +299,8 @@ a { color: inherit; }
   align-self: flex-start; border: none; background: #d9d9d9;
   border-radius: 18px; padding: 10px 20px; font-size: 14px; cursor: pointer;
 }
+
+/* ===== МОДАЛКА ===== */
 .modal-overlay {
   position: fixed; inset: 0;
   background: rgba(0,0,0,.45);
@@ -278,6 +313,8 @@ a { color: inherit; }
 .modal p { font-size: 11px; margin: 12px 0 16px; }
 .modal-actions { display: flex; gap: 10px; }
 .modal-btn { flex: 1; border: none; border-radius: 14px; padding: 10px; font-size: 15px; cursor: pointer; background: #bdbdbd; }
+
+/* ===== АВТОРИЗАЦИЯ ===== */
 .auth-welcome {
   flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
   background-size: cover; background-position: center; padding: 20px;
@@ -293,6 +330,7 @@ a { color: inherit; }
   flex: 1; height: 56px; background: #2b2f36; color: #fff;
   border: none; font-size: 18px; cursor: pointer;
 }
+
 .auth-form-wrap {
   flex: 1; display: flex; align-items: center; justify-content: center;
   background-size: cover; background-position: center; padding: 20px;
@@ -313,6 +351,8 @@ a { color: inherit; }
 .register-card { flex-direction: column; align-items: center; gap: 20px; }
 .register-card .reg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; width: 100%; }
 .register-card .auth-submit { width: 100%; max-width: 320px; min-height: 48px; cursor: pointer; position: relative; z-index: 2; }
+
+/* ===== ТОСТ ===== */
 .toast {
   position: fixed; left: 50%; bottom: 28px;
   transform: translate(-50%, 20px);
@@ -322,7 +362,10 @@ a { color: inherit; }
   transition: opacity .25s, transform .25s; z-index: 6000;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
 :focus-visible { outline: 2px solid #058E00; outline-offset: 2px; }
+
+/* ===== АДАПТИВ ===== */
 @media (max-width: 900px) {
   .hero { flex-direction: column; justify-content: center; text-align: center; padding: 32px 20px; }
   .hero-text p { margin-left: auto; margin-right: auto; }
@@ -330,15 +373,19 @@ a { color: inherit; }
   .profile-shell { grid-template-columns: 1fr; }
   .profile-side { border-right: none; border-bottom: 1px solid var(--line); }
 }
+
 @media (max-width: 768px) {
   .topbar { flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
   .topnav { gap: 14px; }
   .topnav a { font-size: 15px; }
+
   .hero-text h1 { font-size: clamp(28px, 8vw, 42px); }
   .pill-btn { width: 100%; max-width: 320px; }
+
   .featured-media img { height: 220px; }
   .catalog-grid { grid-template-columns: 1fr; }
   .card img { height: 170px; }
+
   .map-card {
     top: auto;
     bottom: 12px;
@@ -349,61 +396,61 @@ a { color: inherit; }
   }
   .map-menu-btn { top: 12px; left: 12px; }
   .map-area { min-height: 75vh; }
-  .profile-cover { height: 120px; }
-  .profile-head { margin-top: -36px; gap: 12px; padding: 0 16px; }
-  .avatar-big { width: 72px; height: 72px; }
-  .profile-tabs { gap: 10px; padding: 14px 16px; }
-  .ptab { font-size: 15px; padding: 8px 14px; }
-  .ptab-content { padding: 0 16px; }
+
+  /* Профиль на телефоне — компактный сайдбар сверху */
+  .profile-shell { display: flex; flex-direction: column; }
+  .profile-side { padding: 10px 12px; }
+  .side-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .side-links a {
+    flex: 1 1 auto;
+    font-size: 14px;
+    padding: 6px 10px;
+    border-radius: 14px;
+  }
+  .side-bottom { margin-top: 10px; }
+  .user-mini { gap: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
+  .avatar-mini { width: 28px; height: 28px; }
+  .user-mini-text { font-size: 10px; line-height: 1.2; }
+  .logout-mini { padding: 3px 8px; font-size: 11px; border-radius: 10px; }
+
+  .profile-cover { height: 90px; }
+  .profile-head { margin-top: -28px; gap: 10px; padding: 0 12px; }
+  .avatar-big { width: 56px; height: 56px; }
+  .profile-head-text { padding: 6px 10px; border-radius: 10px; }
+  .profile-head-text h2 { font-size: 16px; }
+  .profile-head-text small { font-size: 10px; }
+
+  .profile-tabs { gap: 8px; padding: 10px 12px; }
+  .ptab { font-size: 13px; padding: 6px 10px; }
+
+  .ptab-content { padding: 0 12px; }
+
+  .fav-grid { gap: 10px; }
   .fav-card { width: 100%; }
-  .fav-card img { height: 160px; }
+  .fav-card img { height: 150px; }
+
   .simple-form { max-width: 100%; }
   .simple-form input { font-size: 16px; }
+  .dark-btn { width: 100%; text-align: center; }
+
   .auth-card { flex-direction: column; width: 100%; padding: 20px; gap: 20px; }
   .auth-right { width: 100%; }
   .qr-box { height: 140px; }
   .reg-grid { grid-template-columns: 1fr !important; }
   .auth-submit { width: 100%; }
+
   .footer-contact { flex-direction: column; gap: 6px; padding: 10px 16px; font-size: 13px; }
+
   .modal { width: 90vw; max-width: 340px; }
 }
+
 @media (max-width: 400px) {
   .hero-text h1 { font-size: 28px; }
   .topnav { gap: 10px; font-size: 14px; }
   .ptab { font-size: 14px; padding: 6px 12px; }
 }
-.easter-egg {
-  position: absolute;
-  right: 24px;
-  bottom: 24px;
-  font-size: 14px;
-  color: #e0e0e0;
-  cursor: default;
-  user-select: none;
-  opacity: 0.6;
-  transition: opacity .2s;
-  z-index: 10;
-}
-.easter-egg:hover { opacity: 1; cursor: pointer; }
-.game-modal {
-  position: relative;
-  width: auto;
-  padding: 16px;
-  background: #15171c;
-}
-.game-close {
-  position: absolute;
-  top: 6px;
-  right: 10px;
-  border: none;
-  background: none;
-  color: #fff;
-  font-size: 22px;
-  cursor: pointer;
-}
-#gameCanvas {
-  display: block;
-  background: #0b0d10;
-  border-radius: 10px;
-}
-
